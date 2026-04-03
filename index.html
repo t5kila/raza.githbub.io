@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>شعر و ھۆنراوە | کوردی سۆرانی</title>
+    <!-- Enhanced Kurdish Sorani Fonts - Clean & Elegant -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c10;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* matrix-like background effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(0, 255, 0, 0.03) 0px, rgba(0, 255, 0, 0.03) 1px, transparent 1px, transparent 4px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main container - equal split */
+        .matrix-split {
+            max-width: 1500px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            background: #030507;
+            border: 1px solid #00cc88;
+            box-shadow: 0 0 18px rgba(0, 204, 136, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LEFT: image side */
+        .image-panel {
+            flex: 1;
+            background: #010101;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-right: 1px solid #00cc8833;
+            min-height: 650px;
+        }
+
+        .image-frame {
+            width: 100%;
+            position: relative;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: contain;
+            border: 1px solid #00cc88;
+            box-shadow: 0 0 12px #00cc8844;
+            filter: contrast(1.1) brightness(0.95) grayscale(0.15);
+            transition: all 0.2s;
+        }
+
+        .image-frame img:hover {
+            filter: contrast(1.2) brightness(1) grayscale(0.05);
+            box-shadow: 0 0 22px #00cc8866;
+        }
+
+        /* RIGHT: text panel - IMPROVED KURDISH SORANI FONT */
+        .text-panel {
+            flex: 1;
+            background: #030507;
+            padding: 2rem 1.8rem;
+            min-height: 650px;
+            overflow-y: auto;
+            direction: rtl;
+        }
+
+        /* custom scrollbar */
+        .text-panel::-webkit-scrollbar {
+            width: 5px;
+        }
+        .text-panel::-webkit-scrollbar-track {
+            background: #0a0f1a;
+        }
+        .text-panel::-webkit-scrollbar-thumb {
+            background: #00cc88;
+            border-radius: 0px;
+        }
+
+        /* PREMIUM KURDISH SORANI TYPOGRAPHY - Clean & Readable */
+        .kurdish-sorani {
+            font-family: 'Noto Sans Arabic', 'Scheherazade New', 'Amiri', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.9;
+            text-align: right;
+            color: #e6ffe6;
+            text-shadow: 0 0 2px #00cc8822;
+            letter-spacing: 0px;
+            font-feature-settings: "kern" 1, "liga" 1;
+        }
+
+        /* poetry line styling with elegant border */
+        .poetry-line {
+            margin-bottom: 1.4rem;
+            padding: 0.8rem 1.2rem 0.8rem 0.8rem;
+            border-right: 3px solid #00cc88;
+            background: #0c0f1a60;
+            transition: all 0.25s ease;
+            border-radius: 0 20px 20px 0;
+        }
+
+        .poetry-line:hover {
+            background: #11161fcc;
+            border-right-color: #2effcc;
+            transform: translateX(3px);
+        }
+
+        /* special style for usernames and highlights */
+        .highlight-user {
+            color: #ffbb77;
+            font-weight: 700;
+            text-shadow: 0 0 3px #ff8844;
+            background: linear-gradient(135deg, #ffaa4422, transparent);
+            padding: 0 4px;
+            border-radius: 8px;
+        }
+
+        .section-break {
+            text-align: center;
+            margin: 1.6rem 0;
+            color: #00cc8899;
+            letter-spacing: 8px;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        /* contact block styling */
+        .contact-block {
+            margin-top: 1.2rem;
+            padding: 0.8rem 1.2rem;
+            border-right: 3px solid #ff8866;
+            background: #0c0f1a60;
+            border-radius: 0 20px 20px 0;
+        }
+
+        .contact-title {
+            font-family: 'Noto Sans Arabic', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffcc88;
+        }
+
+        .contact-line {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #88ffcc;
+            text-align: left;
+            direction: ltr;
+            margin-top: 0.4rem;
+        }
+
+        /* bottom info bar */
+        .info-panel {
+            position: fixed;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            z-index: 99;
+            font-family: monospace;
+            font-size: 0.65rem;
+            color: #00cc88aa;
+            background: #030507cc;
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 24px;
+            border: 0.5px solid #00cc8844;
+            pointer-events: none;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* responsive */
+        @media (max-width: 900px) {
+            .matrix-split {
+                flex-direction: column;
+            }
+            .image-panel, .text-panel {
+                flex: auto;
+                width: 100%;
+                min-height: 450px;
+            }
+            .image-panel {
+                border-right: none;
+                border-bottom: 1px solid #00cc8833;
+            }
+            body {
+                padding: 0.8rem;
+            }
+            .info-panel {
+                font-size: 0.55rem;
+                bottom: 8px;
+                left: 8px;
+                right: 8px;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .kurdish-sorani {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .kurdish-sorani {
+                font-size: 0.9rem;
+            }
+            .poetry-line {
+                padding: 0.5rem 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="matrix-split">
+    <!-- LEFT: Image -->
+    <div class="image-panel">
+        <div class="image-frame">
+            <img src="https://cdn.phototourl.com/free/2026-04-03-963961a8-d518-48fe-a0f5-87753acfefe5.jpg" 
+                 alt="visual"
+                 style="width:100%; height:auto;">
+        </div>
+    </div>
+
+    <!-- RIGHT: Kurdish Sorani Texts with ENHANCED FONT -->
+    <div class="text-panel">
+        <div class="kurdish-sorani">
+            <div class="poetry-line">
+                سناپچاتی کەسی ناقس شەرەف دایکحیزە : <span class="highlight-user">@sy4_gbx69</span>
+            </div>
+            <div class="poetry-line">
+                تیکتۆکی کەسی تاوانکار تاوانەکەی ئەوە بوە دایکی خۆی گاوە: <span class="highlight-user">@sy4_gbx69</span>
+            </div>
+            
+            <div class="section-break">✦ • ✿ • ✦</div>
+            
+            <div class="poetry-line">
+                ئەڵێ سیۆ دایکحیز شعرم یەک نیەو دوە لایکی کور بە قوزی دایکت فێر بوە ، تۆ ڕا ئەکەی لە ترسی شەرەفت محامەلە ئەکەی  بۆ ئەوەی دانەنرێت مەلەفت مەلەفت ئەوەیە دایکتت گاوە بەدیار ڤیدۆکانتانەوە لایەکی کورد دەسپەڕی لێداوە🏴!
+            </div>
+            
+            <div class="poetry-line">
+                ئەڵێ سیۆ گوێبگرە دایکحیز قوزی خوشکەکەت ڕژاوە وەک خیز دایکت شێواوە فەرهاد پیرباڵە خەم بۆ کێر ئەخوا مات و حەوداڵە،
+            </div>
+            
+            <div class="section-break">⚘ • ❀ • ⚘</div>
+            
+            <div class="poetry-line">
+                شعر نووس و گانکەری ماڵی سیۆ: <span class="highlight-user">تەکیلا غەمبار</span>
+            </div>
+            
+            <div class="section-break">══════════════</div>
+            
+            <div class="poetry-line" style="border-right-color: #ff8866;">
+                Web created by <span class="highlight-user">@t5kila</span>
+            </div>
+            
+            <div class="contact-block">
+                <div class="contact-title">📬 پەیوەندی بکە:</div>
+                <div class="contact-line">INSTAGRAM: <span style="color:#ffaa66;">@t5kila</span></div>
+                <div class="contact-line">Telegram: <span style="color:#ffaa66;">@t5kila</span></div>
+                <div class="contact-line">TikTok: <span style="color:#ffaa66;">@.t9kila</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- bottom info bar -->
+<div class="info-panel">
+    <div> <span style="color:#88ffaa;"></span></div>
+    <div> <span style="color:#88ffaa;"></span></div>
+    <div class="contact-info">
+        <span>🌐 web developed by @t5kila: <span style="color:#88ffaa;">@t5kila</span></span>
+        <span>📸 ig: <span style="color:#88ffaa;">@t5kila</span></span>
+        <span>📨 tg: <span style="color:#88ffaa;">@t5kila</span></span>
+        <span>🎶 tt: <span style="color:#88ffaa;">@.t9kila</span></span>
+    </div>
+</div>
+
+</body>
+</html>
